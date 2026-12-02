@@ -14,5 +14,13 @@ public class Employee
 
     public string? Phone { get; set; }
 
+    public string? Email { get; set; }
+
+    public string? Address { get; set; }
+
+    public string? EmploymentType { get; set; }
+
+    public int HoursWorked { get; set; }
+
     public string? Position { get; set; }
 }

@@ -2,6 +2,7 @@
 
 @using Greencare.Models
 @using Microsoft.EntityFrameworkCore
+
 @inject Greencare.Data.GreencareContext Context
 
 <h3>Employees</h3>
@@ -18,13 +19,17 @@
 }
 else
 {
-    <table class="table table-striped">
+    <table class="table table-striped table-bordered">
         <thead>
             <tr>
                 <th>ID</th>
                 <th>First Name</th>
                 <th>Last Name</th>
                 <th>Phone</th>
+                <th>Email</th>
+                <th>Address</th>
+                <th>Employment Type</th>
+                <th>Hours Worked</th>
                 <th>Position</th>
                 <th>Actions</th>
             </tr>
@@ -34,10 +39,14 @@ else
         @foreach (var employee in employees)
         {
             <tr>
-                 <td>@employee.EmployeeID</td>
+                <td>@employee.EmployeeID</td>
                 <td>@employee.FirstName</td>
                 <td>@employee.LastName</td>
                 <td>@employee.Phone</td>
+                <td>@employee.Email</td>
+                <td>@employee.Address</td>
+                <td>@employee.EmploymentType</td>
+                <td>@employee.HoursWorked</td>
                 <td>@employee.Position</td>
 
                 <td>
@@ -54,14 +63,17 @@ else
             </tr>
         }
         </tbody>
+
     </table>
 }
 
 @code {
+
     private List<Employee>? employees;
 
     protected override async Task OnInitializedAsync()
     {
         employees = await Context.Employees.ToListAsync();
     }
+
 }

@@ -32,6 +32,36 @@
     </div>
 
     <div class="mb-3">
+        <label>Email</label>
+        <InputText class="form-control"
+                   @bind-Value="employee.Email" />
+    </div>
+
+    <div class="mb-3">
+        <label>Address</label>
+        <InputText class="form-control"
+                   @bind-Value="employee.Address" />
+    </div>
+
+    <div class="mb-3">
+        <label>Employment Type</label>
+        <InputSelect class="form-control"
+                     @bind-Value="employee.EmploymentType">
+
+            <option value="">Select Employment Type</option>
+            <option value="Part-Time">Part-Time</option>
+            <option value="Full-Time">Full-Time</option>
+
+        </InputSelect>
+    </div>
+
+    <div class="mb-3">
+        <label>Hours Worked</label>
+        <InputNumber class="form-control"
+                     @bind-Value="employee.HoursWorked" />
+    </div>
+
+    <div class="mb-3">
         <label>Position</label>
         <InputText class="form-control"
                    @bind-Value="employee.Position" />
