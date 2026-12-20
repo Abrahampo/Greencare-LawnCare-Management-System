@@ -1,7 +1,168 @@
 ﻿@page "/"
 
-<PageTitle>Home</PageTitle>
+<PageTitle>Home | GreenCare</PageTitle>
 
-<h1>Hello, world!</h1>
+<div class="greencare-home">
 
-Welcome to your new app.
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to GreenCare</h1>
+
+            <h2>Professional Lawn Care Services</h2>
+
+            <p>
+                At GreenCare, we are committed to helping
+                customers maintain beautiful, healthy,
+                and well-kept lawns.
+            </p>
+
+            <p>
+                Our lawn care services are designed to
+                make property maintenance simple,
+                reliable, and convenient.
+            </p>
+
+            <a href="/services" class="services-button">
+                Explore Our Services
+            </a>
+        </div>
+
+        <div class="hero-image">
+            <img src="images/lawn-care.jpg"
+                 alt="Beautiful green lawn"
+                 class="lawn-image" />
+        </div>
+    </section>
+
+    <section class="about-section">
+        <h2>Why Choose GreenCare?</h2>
+
+        <div class="features">
+
+            <div class="feature-card">
+                <h3>Professional Service</h3>
+                <p>
+                    We focus on providing reliable
+                    lawn care and property maintenance.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Customer Satisfaction</h3>
+                <p>
+                    Our goal is to help customers
+                    maintain attractive outdoor spaces.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Easy Service Information</h3>
+                <p>
+                    Browse our available lawn care
+                    services and learn more about
+                    what GreenCare offers.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+<style>
+    .greencare-home {
+        font-family: Arial, sans-serif;
+        color: #243b2a;
+    }
+
+    .hero {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 35px;
+        padding: 55px 35px;
+        background: #edf7ed;
+        border-radius: 15px;
+        flex-wrap: wrap;
+    }
+
+    .hero-content {
+        flex: 1 1 300px;
+    }
+
+    .hero-content h1 {
+        font-size: 42px;
+        font-weight: bold;
+        color: #176b35;
+        margin-bottom: 15px;
+    }
+
+    .hero-content h2 {
+        font-size: 25px;
+        margin-bottom: 20px;
+    }
+
+    .hero-content p {
+        font-size: 17px;
+        line-height: 1.7;
+    }
+
+    .services-button {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 14px 28px;
+        background: #198754;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+    }
+
+    .services-button:hover {
+        background: #146c43;
+        color: white;
+    }
+
+    .hero-image {
+        flex: 1 1 300px;
+    }
+
+    .lawn-image {
+        width: 100%;
+        max-height: 350px;
+        object-fit: cover;
+        border-radius: 15px;
+    }
+
+    .about-section {
+        text-align: center;
+        padding: 50px 20px;
+    }
+
+    .about-section h2 {
+        color: #176b35;
+        margin-bottom: 30px;
+    }
+
+    .features {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .feature-card {
+        flex: 1 1 220px;
+        max-width: 350px;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        border: 1px solid #d7e8d7;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .feature-card h3 {
+        color: #198754;
+        font-size: 21px;
+    }
+</style>
