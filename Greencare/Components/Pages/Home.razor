@@ -4,7 +4,9 @@
 
 <div class="greencare-home">
 
+    <!-- WELCOME SECTION -->
     <section class="hero">
+
         <div class="hero-content">
             <h1>Welcome to GreenCare</h1>
 
@@ -17,12 +19,12 @@
             </p>
 
             <p>
-                Our lawn care services are designed to
-                make property maintenance simple,
-                reliable, and convenient.
+                Our lawn care services are designed to make
+                property maintenance simple, reliable,
+                and convenient.
             </p>
 
-            <a href="/services" class="services-button">
+            <a href="#services" class="services-button">
                 Explore Our Services
             </a>
         </div>
@@ -32,18 +34,36 @@
                  alt="Beautiful green lawn"
                  class="lawn-image" />
         </div>
+
     </section>
 
-    <section class="about-section">
-        <h2>Why Choose GreenCare?</h2>
+    <!-- ABOUT US -->
+    <section id="about" class="about-section">
+
+        <h2>About GreenCare</h2>
+
+        <p class="section-description">
+            GreenCare is a lawn care and property maintenance
+            business focused on providing dependable services
+            that help customers maintain clean, attractive,
+            and healthy outdoor spaces.
+        </p>
+
+        <p class="section-description">
+            Our mission is to make lawn care easier through
+            professional service, organized scheduling,
+            and attention to customer needs.
+        </p>
+
+        <h2 class="why-title">Why Choose GreenCare?</h2>
 
         <div class="features">
 
             <div class="feature-card">
                 <h3>Professional Service</h3>
                 <p>
-                    We focus on providing reliable
-                    lawn care and property maintenance.
+                    We focus on reliable lawn care
+                    and property maintenance.
                 </p>
             </div>
 
@@ -56,20 +76,154 @@
             </div>
 
             <div class="feature-card">
-                <h3>Easy Service Information</h3>
+                <h3>Convenient Service</h3>
                 <p>
-                    Browse our available lawn care
-                    services and learn more about
-                    what GreenCare offers.
+                    We aim to make lawn care and property
+                    maintenance simple and convenient.
                 </p>
             </div>
 
         </div>
+
     </section>
+
+    <!-- OUR SERVICES -->
+    <section id="services" class="services-section">
+
+        <h2>Our Services</h2>
+
+        <p>
+            GreenCare focuses on helping customers maintain
+            their lawns and outdoor properties.
+        </p>
+
+        <div class="services-grid">
+
+            <div class="service-card">
+                <h3>Lawn Mowing</h3>
+                <p>
+                    Lawn mowing services to help keep
+                    outdoor spaces neat and attractive.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <h3>Yard Maintenance</h3>
+                <p>
+                    General yard care to support clean
+                    and well-maintained outdoor areas.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <h3>Landscaping</h3>
+                <p>
+                    Outdoor landscaping services focused
+                    on improving property appearance.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <h3>Property Care</h3>
+                <p>
+                    Property maintenance services designed
+                    to help customers care for their
+                    outdoor spaces.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT INFORMATION -->
+    <section id="contact" class="contact-section">
+
+        <h2>Contact GreenCare</h2>
+
+        <p>
+            Have questions about our lawn care services?
+            Contact us to learn more.
+        </p>
+
+        <div class="contact-card">
+
+            <h3>Our Contact Information</h3>
+
+            <p>
+                <strong>Company:</strong> GreenCare
+            </p>
+
+            <p>
+                <strong>Phone:</strong>
+                [+1 880 2911584]
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                [greebcare2026@gmail.com]
+            </p>
+
+            <p>
+                <strong>Office Address:</strong>
+                [3155 43rd St S]
+            </p>
+
+            <p>
+                <strong>City, State, ZIP:</strong>
+                [Fargo, ND, 58104]
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="greencare-footer">
+
+        <div class="footer-content">
+
+            <div>
+                <h3>GreenCare</h3>
+
+                <p>
+                    Professional Lawn Care
+                    and Property Maintenance
+                </p>
+            </div>
+
+            <div>
+                <h4>Quick Links</h4>
+
+                <p><a href="/">Home</a></p>
+                <p><a href="#about">About Us</a></p>
+                <p><a href="#services">Our Services</a></p>
+                <p><a href="#contact">Contact Us</a></p>
+            </div>
+
+            <div>
+                <h4>Contact Information</h4>
+
+                <p>[+1 880 2190159]</p>
+                <p>[greencare2026@gmail.com]</p>
+                <p>[3155 43rd St S]</p>
+            </div>
+
+        </div>
+
+        <hr />
+
+        <p class="copyright">
+            © @DateTime.Now.Year GreenCare.
+            All Rights Reserved.
+        </p>
+
+    </footer>
 
 </div>
 
 <style>
+
     .greencare-home {
         font-family: Arial, sans-serif;
         color: #243b2a;
@@ -134,24 +288,42 @@
         border-radius: 15px;
     }
 
-    .about-section {
+    .about-section,
+    .services-section,
+    .contact-section {
+        padding: 55px 25px;
         text-align: center;
-        padding: 50px 20px;
     }
 
-    .about-section h2 {
+    .about-section h2,
+    .services-section h2,
+    .contact-section h2 {
         color: #176b35;
-        margin-bottom: 30px;
+        margin-bottom: 25px;
     }
 
-    .features {
+    .section-description {
+        max-width: 800px;
+        margin: 0 auto 20px;
+        font-size: 17px;
+        line-height: 1.8;
+    }
+
+    .why-title {
+        margin-top: 45px;
+    }
+
+    .features,
+    .services-grid {
         display: flex;
         gap: 20px;
         justify-content: center;
         flex-wrap: wrap;
+        margin-top: 30px;
     }
 
-    .feature-card {
+    .feature-card,
+    .service-card {
         flex: 1 1 220px;
         max-width: 350px;
         background: white;
@@ -161,8 +333,80 @@
         box-shadow: 0 4px 12px rgba(0,0,0,0.08);
     }
 
-    .feature-card h3 {
+    .feature-card h3,
+    .service-card h3 {
         color: #198754;
         font-size: 21px;
     }
+
+    .services-section {
+        background: #f4faf4;
+        border-radius: 12px;
+    }
+
+    .contact-card {
+        max-width: 650px;
+        margin: 30px auto;
+        padding: 30px;
+        background: #edf7ed;
+        border-radius: 12px;
+        text-align: left;
+    }
+
+    .contact-card h3 {
+        color: #176b35;
+        margin-bottom: 25px;
+    }
+
+    .contact-card p {
+        font-size: 16px;
+        margin-bottom: 15px;
+    }
+
+    .greencare-footer {
+        background: #123524;
+        color: white;
+        padding: 45px 30px 20px;
+        border-radius: 12px;
+        margin-top: 30px;
+    }
+
+    .footer-content {
+        display: flex;
+        justify-content: space-between;
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+
+    .footer-content > div {
+        flex: 1 1 200px;
+    }
+
+    .greencare-footer h3,
+    .greencare-footer h4 {
+        color: #a8e6b8;
+        margin-bottom: 20px;
+    }
+
+    .greencare-footer a {
+        color: white;
+        text-decoration: none;
+    }
+
+    .greencare-footer a:hover {
+        color: #a8e6b8;
+        text-decoration: underline;
+    }
+
+    .greencare-footer hr {
+        border-color: #ffffff55;
+        margin-top: 30px;
+    }
+
+    .copyright {
+        text-align: center;
+        margin-bottom: 0;
+        font-size: 14px;
+    }
+
 </style>

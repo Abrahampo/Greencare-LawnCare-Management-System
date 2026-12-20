@@ -1,0 +1,103 @@
+﻿@page "/customers/delete/{id:int}"
+@rendermode InteractiveServer
+
+@using Greencare.Models
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.AspNetCore.Authorization
+
+@attribute [Authorize(Roles = "Administrator")]
+
+@inject Greencare.Data.GreencareContext Context
+@inject NavigationManager Navigation
+
+<PageTitle>Delete Customer | GreenCare</PageTitle>
+
+<h3>Delete Customer</h3>
+
+@if (customer == null)
+{
+    <p>Loading customer...</p>
+}
+else
+{
+    <div class="alert alert-warning">
+        <strong>Are you sure you want to delete this customer?</strong>
+        <p class="mb-0">
+            This action cannot be undone.
+        </p>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5>@customer.FirstName @customer.LastName</h5>
+
+            <p><strong>Phone:</strong> @customer.Phone</p>
+            <p><strong>Email:</strong> @customer.Email</p>
+            <p><strong>Address:</strong> @customer.Address</p>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <div class="alert alert-danger">
+            @errorMessage
+        </div>
+    }
+
+    <button class="btn btn-danger"
+            disabled="@isDeleting"
+            @onclick="DeleteCustomer">
+        Delete Customer
+    </button>
+
+    <a href="/customers"
+       class="btn btn-secondary ms-2">
+        Cancel
+    </a>
+}
+
+@code {
+    [Parameter]
+    public int id { get; set; }
+
+    private Customer? customer;
+    private string? errorMessage;
+    private bool isDeleting;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        customer = await Context.Customers
+            .FirstOrDefaultAsync(c => c.CustomerID == id);
+    }
+
+    private async Task DeleteCustomer()
+    {
+        if (customer == null || isDeleting)
+            return;
+
+        isDeleting = true;
+        errorMessage = null;
+
+        try
+        {
+            Context.Customers.Remove(customer);
+
+            await Context.SaveChangesAsync();
+
+            Navigation.NavigateTo("/customers");
+        }
+        catch (DbUpdateException)
+        {
+            errorMessage =
+                "Unable to delete this customer. " +
+                "The customer may be associated with existing records.";
+
+            Context.Entry(customer).State =
+                EntityState.Unchanged;
+        }
+        finally
+        {
+            isDeleting = false;
+        }
+    }
+}

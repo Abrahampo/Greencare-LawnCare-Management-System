@@ -1,4 +1,6 @@
 ﻿@page "/services/create"
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize(Roles = "Administrator")]
 
 @using Greencare.Models
 @using Microsoft.AspNetCore.Components.Forms

@@ -2,8 +2,13 @@
 @rendermode InteractiveServer
 
 @using Microsoft.EntityFrameworkCore
+@using Microsoft.AspNetCore.Authorization
+
+@attribute [Authorize(Roles = "Administrator")]
 
 @inject Greencare.Data.GreencareContext Context
+
+<PageTitle>Dashboard | GreenCare</PageTitle>
 
 <h3>GreenCare Dashboard</h3>
 
@@ -75,7 +80,7 @@
         <div class="card text-bg-dark">
             <div class="card-body">
                 <h5>Total Revenue</h5>
-                <h2>$@totalRevenue</h2>
+                <h2>@totalRevenue.ToString("C")</h2>
             </div>
         </div>
     </div>
@@ -93,7 +98,7 @@
     <li>Total Properties: @propertyCount</li>
     <li>Total Appointments: @appointmentCount</li>
     <li>Total Invoices: @invoiceCount</li>
-    <li>Total Revenue: $@totalRevenue</li>
+    <li>Total Revenue: @totalRevenue.ToString("C")</li>
 </ul>
 
 @code {
@@ -110,7 +115,6 @@
     protected override async Task OnInitializedAsync()
     {
         customerCount = await Context.Customers.CountAsync();
-
         employeeCount = await Context.Employees.CountAsync();
         serviceCount = await Context.Services.CountAsync();
         propertyCount = await Context.Properties.CountAsync();

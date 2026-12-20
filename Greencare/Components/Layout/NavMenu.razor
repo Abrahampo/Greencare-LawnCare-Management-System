@@ -1,4 +1,6 @@
-﻿<div class="top-row ps-3 navbar navbar-dark">
+﻿@using Microsoft.AspNetCore.Components.Authorization
+
+<div class="top-row ps-3 navbar navbar-dark">
     <div class="container-fluid">
         <a class="navbar-brand" href="">GreenCare</a>
     </div>
@@ -22,53 +24,69 @@
             </NavLink>
         </div>
 
-        <!-- Login -->
-        <div class="nav-item px-3">
-            <NavLink class="nav-link"
-                     href="login">
-                Login
-            </NavLink>
-        </div>
+        <!-- Login: Visitors only -->
+        <AuthorizeView>
+            <NotAuthorized>
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link"
+                             href="login">
+                        Login
+                    </NavLink>
+                </div>
+            </NotAuthorized>
+        </AuthorizeView>
 
-        <!-- Employees -->
-        <div class="nav-item px-3">
-            <NavLink class="nav-link"
-                     href="employees">
-                Employees
-            </NavLink>
-        </div>
+        <!-- Administrator navigation -->
+        <AuthorizeView Roles="Administrator">
+            <Authorized>
 
-        <!-- Services -->
-        <div class="nav-item px-3">
-            <NavLink class="nav-link"
-                     href="services">
-                Services
-            </NavLink>
-        </div>
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link"
+                             href="dashboard">
+                        Dashboard
+                    </NavLink>
+                </div>
 
-        <!-- Appointments -->
-        <div class="nav-item px-3">
-            <NavLink class="nav-link"
-                     href="appointments">
-                Appointments
-            </NavLink>
-        </div>
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link"
+                             href="customers">
+                        Customers
+                    </NavLink>
+                </div>
 
-        <!-- Invoices -->
-        <div class="nav-item px-3">
-            <NavLink class="nav-link"
-                     href="invoices">
-                Invoices
-            </NavLink>
-        </div>
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link"
+                             href="employees">
+                        Employees
+                    </NavLink>
+                </div>
 
-        <!-- Dashboard -->
-        <div class="nav-item px-3">
-            <NavLink class="nav-link"
-                     href="dashboard">
-                Dashboard
-            </NavLink>
-        </div>
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link"
+                             href="services">
+                        Services
+                    </NavLink>
+                </div>
+
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link"
+                             href="appointments">
+                        Appointments
+                    </NavLink>
+                </div>
+
+                <div class="nav-item px-3">
+                    <NavLink class="nav-link"
+                             href="invoices">
+                        Invoices
+                    </NavLink>
+                </div>
+
+              
+               
+
+            </Authorized>
+        </AuthorizeView>
 
     </nav>
 

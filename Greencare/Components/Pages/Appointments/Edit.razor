@@ -2,32 +2,137 @@
 @rendermode InteractiveServer
 
 @using Greencare.Models
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.AspNetCore.Authorization
 @using Microsoft.AspNetCore.Components.Forms
+
+@attribute [Authorize(Roles = "Administrator")]
 
 @inject Greencare.Data.GreencareContext Context
 @inject NavigationManager Navigation
 
+<PageTitle>Edit Appointment | GreenCare</PageTitle>
+
 <h3>Edit Appointment</h3>
 
-@if (appointment == null)
+@if (!isLoaded)
 {
-    <p>Loading...</p>
+    <p>Loading appointment...</p>
+}
+else if (appointment == null)
+{
+    <div class="alert alert-warning">
+        Appointment not found.
+    </div>
+
+    <a href="/appointments" class="btn btn-secondary">
+        Back to Appointments
+    </a>
 }
 else
 {
     <EditForm Model="@appointment"
-              OnSubmit="@SaveAppointment"
+              OnValidSubmit="SaveAppointment"
               FormName="EditAppointmentForm">
 
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <!-- CUSTOMER -->
         <div class="mb-3">
-            <label>Status</label>
-            <InputText class="form-control"
-                       @bind-Value="appointment.Status" />
+            <label class="form-label">Customer</label>
+
+            <InputSelect TValue="int"
+                         class="form-select"
+                         @bind-Value="appointment.CustomerID">
+
+                <option value="0">-- Select Customer --</option>
+
+                @foreach (var customer in customers)
+                {
+                    <option value="@customer.CustomerID">
+                        @customer.FirstName @customer.LastName
+                    </option>
+                }
+
+            </InputSelect>
         </div>
 
+        <!-- EMPLOYEE -->
+        <div class="mb-3">
+            <label class="form-label">Employee</label>
+
+            <InputSelect TValue="int"
+                         class="form-select"
+                         @bind-Value="appointment.EmployeeID">
+
+                <option value="0">-- Select Employee --</option>
+
+                @foreach (var employee in employees)
+                {
+                    <option value="@employee.EmployeeID">
+                        @employee.FirstName @employee.LastName
+                    </option>
+                }
+
+            </InputSelect>
+        </div>
+
+        <!-- SERVICE -->
+        <div class="mb-3">
+            <label class="form-label">Service</label>
+
+            <InputSelect TValue="int"
+                         class="form-select"
+                         @bind-Value="appointment.ServiceID">
+
+                <option value="0">-- Select Service --</option>
+
+                @foreach (var service in services)
+                {
+                    <option value="@service.ServiceID">
+                        @service.ServiceName
+                    </option>
+                }
+
+            </InputSelect>
+        </div>
+
+        <!-- APPOINTMENT DATE -->
+        <div class="mb-3">
+            <label class="form-label">Appointment Date</label>
+
+            <InputDate class="form-control"
+                       @bind-Value="appointment.AppointmentDate" />
+        </div>
+
+        <!-- STATUS -->
+        <div class="mb-3">
+            <label class="form-label">Status</label>
+
+            <InputSelect TValue="string"
+                         class="form-select"
+                         @bind-Value="appointment.Status">
+
+                <option value="Scheduled">Scheduled</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+
+            </InputSelect>
+        </div>
+
+        @if (!string.IsNullOrEmpty(errorMessage))
+        {
+            <div class="alert alert-danger">
+                @errorMessage
+            </div>
+        }
+
         <button type="submit"
-                class="btn btn-primary">
-            Save
+                class="btn btn-primary"
+                disabled="@isSaving">
+            @(isSaving ? "Saving..." : "Save Changes")
         </button>
 
         <a href="/appointments"
@@ -45,15 +150,96 @@ else
 
     private Appointment? appointment;
 
-    protected override async Task OnInitializedAsync()
+    private List<Customer> customers = new();
+    private List<Employee> employees = new();
+    private List<Service> services = new();
+
+    private bool isLoaded;
+    private bool isSaving;
+    private string? errorMessage;
+
+    protected override async Task OnParametersSetAsync()
     {
-        appointment = await Context.Appointments.FindAsync(id);
+        isLoaded = false;
+        errorMessage = null;
+
+        appointment = await Context.Appointments
+            .FirstOrDefaultAsync(a => a.AppointmentID == id);
+
+        if (appointment != null)
+        {
+            customers = await Context.Customers
+                .AsNoTracking()
+                .OrderBy(c => c.LastName)
+                .ThenBy(c => c.FirstName)
+                .ToListAsync();
+
+            employees = await Context.Employees
+                .AsNoTracking()
+                .OrderBy(e => e.LastName)
+                .ThenBy(e => e.FirstName)
+                .ToListAsync();
+
+            services = await Context.Services
+                .AsNoTracking()
+                .ToListAsync();
+        }
+
+        isLoaded = true;
     }
 
     private async Task SaveAppointment()
     {
-        await Context.SaveChangesAsync();
+        if (appointment == null || isSaving)
+            return;
 
-        Navigation.NavigateTo("/appointments", true);
+        errorMessage = null;
+
+        if (appointment.CustomerID <= 0 ||
+            appointment.EmployeeID <= 0 ||
+            appointment.ServiceID <= 0)
+        {
+            errorMessage =
+                "Please select a customer, employee, and service.";
+
+            return;
+        }
+
+        bool customerExists = await Context.Customers
+            .AnyAsync(c => c.CustomerID == appointment.CustomerID);
+
+        bool employeeExists = await Context.Employees
+            .AnyAsync(e => e.EmployeeID == appointment.EmployeeID);
+
+        bool serviceExists = await Context.Services
+            .AnyAsync(s => s.ServiceID == appointment.ServiceID);
+
+        if (!customerExists || !employeeExists || !serviceExists)
+        {
+            errorMessage =
+                "One of the selected records no longer exists. " +
+                "Please refresh the page and try again.";
+
+            return;
+        }
+
+        isSaving = true;
+
+        try
+        {
+            await Context.SaveChangesAsync();
+
+            Navigation.NavigateTo("/appointments", true);
+        }
+        catch (DbUpdateException)
+        {
+            errorMessage =
+                "Unable to update the appointment. " +
+                "Please check the information and try again.";
+        }
+        finally
+        {
+            isSaving = false;
+        }
     }
 }

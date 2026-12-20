@@ -112,6 +112,16 @@ app.MapPost("/account/login", async (
 })
 .AllowAnonymous();
 
+// Administrator logout endpoint
+app.MapPost("/account/logout", async (
+    SignInManager<IdentityUser> signInManager) =>
+{
+    await signInManager.SignOutAsync();
+
+    return Results.Redirect("/login");
+})
+.RequireAuthorization();
+
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 

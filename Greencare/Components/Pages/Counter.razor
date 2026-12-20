@@ -1,4 +1,6 @@
 ﻿@page "/counter"
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize(Roles = "Administrator")]
 @rendermode InteractiveServer
 
 <PageTitle>Counter</PageTitle>

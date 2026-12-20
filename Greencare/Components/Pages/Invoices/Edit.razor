@@ -1,4 +1,6 @@
 ﻿@page "/invoices/edit/{id:int}"
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize(Roles = "Administrator")]
 @rendermode InteractiveServer
 @using Greencare.Models
 @using Microsoft.AspNetCore.Components.Forms
