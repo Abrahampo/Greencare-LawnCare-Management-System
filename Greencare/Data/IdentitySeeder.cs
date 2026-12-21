@@ -13,7 +13,6 @@ public static class IdentitySeeder
 
         var userManager =
             serviceProvider.GetRequiredService<UserManager<IdentityUser>>();
-
         const string roleName = "Administrator";
 
         // Create Administrator role if it does not exist
